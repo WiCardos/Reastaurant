@@ -1,0 +1,26 @@
+{
+  "entradas": [
+    {
+      "id": 1,
+      "category": "entradas",
+      "name": "Pão de alho",
+      "price": 3.5
+    }
+  ],
+  "pratoPrincipal": [
+    {
+      "id": 2,
+      "category": "pratoPrincipal",
+      "name": "Bife à casa",
+      "price": 12.5
+    }
+  ],
+  "sobremesas": [
+    {
+      "id": 3,
+      "category": "sobremesas",
+      "name": "Mousse de chocolate",
+      "price": 4.0
+    }
+  ]
+}
