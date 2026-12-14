@@ -3,8 +3,17 @@ import OrderCard from "../../components/management/OrderCard";
 
 const API_URL = "http://localhost:3000";
 
+const FILTER_TABS = [
+  { key: "all", label: "All" },
+  { key: "pendente", label: "Pendente" },
+  { key: "em confecção", label: "Em Confecção" },
+  { key: "entregue", label: "Entregue" },
+];
+
 export default function KitchenOrdersPage() {
+  // Utilização de Hooks: 2v
   const [orders, setOrders] = useState([]);
+  const [statusFilter, setStatusFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
@@ -61,9 +70,20 @@ export default function KitchenOrdersPage() {
     }
   }
 
+  // Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V
+  function getCount(key) {
+    if (key === "all") return orders.length;
+    return orders.filter((o) => o.status === key).length;
+  }
+
+  const filteredOrders =
+    statusFilter === "all"
+      ? orders
+      : orders.filter((o) => o.status === statusFilter);
+
   return (
     <div>
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 className="h3 mb-0">Kitchen Orders</h1>
         <button
           type="button"
@@ -75,6 +95,22 @@ export default function KitchenOrdersPage() {
         </button>
       </div>
 
+      {/* Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V */}
+      <div className="btn-group btn-group-sm mb-4" role="group" aria-label="Filter orders">
+        {FILTER_TABS.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            className={`btn ${statusFilter === tab.key ? "btn-dark" : "btn-outline-dark"
+              }`}
+            onClick={() => setStatusFilter(tab.key)}
+          >
+            {tab.label}{" "}
+            <span className="badge bg-secondary ms-1">{getCount(tab.key)}</span>
+          </button>
+        ))}
+      </div>
+
       {error && (
         <div className="alert alert-danger" role="alert">
           {error}
@@ -83,12 +119,13 @@ export default function KitchenOrdersPage() {
 
       {loading ? (
         <p className="text-muted">Loading orders...</p>
-      ) : orders.length === 0 ? (
-        <div className="alert alert-info">No orders placed yet.</div>
+      ) : filteredOrders.length === 0 ? (
+        <div className="alert alert-info">No orders in this category.</div>
       ) : (
         <div className="row row-cols-1 row-cols-md-2 g-3">
-          {orders.map((order) => (
+          {filteredOrders.map((order) => (
             <div key={order.id} className="col">
+              {/* Utilizar componentes e props: 3v */}
               <OrderCard
                 order={order}
                 onStatusChange={handleStatusChange}

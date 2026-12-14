@@ -10,14 +10,22 @@ const CATEGORIES = [
   { key: "sobremesas", label: "Sobremesas" },
 ];
 
+const STATUS_BADGES = {
+  pendente: "bg-warning text-dark",
+  "em confecção": "bg-info text-dark",
+  entregue: "bg-success",
+};
+
 export default function ConsumerMenuPage() {
   const { user } = useAuth();
 
+  // Utilização de Hooks: 2v
   const [menu, setMenu] = useState({
     entradas: [],
     pratoPrincipal: [],
     sobremesas: [],
   });
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
 
@@ -26,6 +34,31 @@ export default function ConsumerMenuPage() {
   const [orderError, setOrderError] = useState("");
   const [orderSuccess, setOrderSuccess] = useState("");
   const [submittingOrder, setSubmittingOrder] = useState(false);
+
+  const [myOrders, setMyOrders] = useState([]);
+  const [loadingOrders, setLoadingOrders] = useState(false);
+
+  // Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V
+  async function loadMyOrders(nameToMatch) {
+    if (!nameToMatch?.trim()) return;
+    setLoadingOrders(true);
+    try {
+      // Uso do GET 1.5v
+      const response = await fetch(`${API_URL}/orders`);
+      const data = await response.json();
+      if (response.ok && Array.isArray(data.orders)) {
+        const filtered = data.orders.filter(
+          (o) =>
+            o.customerName?.toLowerCase() === nameToMatch.trim().toLowerCase()
+        );
+        setMyOrders(filtered.reverse());
+      }
+    } catch {
+      // Ignore silent refresh failure
+    } finally {
+      setLoadingOrders(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -61,10 +94,11 @@ export default function ConsumerMenuPage() {
     }
 
     loadMenu();
+    loadMyOrders(user?.name);
     return () => {
       active = false;
     };
-  }, []);
+  }, [user?.name]);
 
   function handleAddItem(item) {
     setOrderError("");
@@ -119,6 +153,7 @@ export default function ConsumerMenuPage() {
         `Order #${data.order?.id ?? ""} submitted for ${customerName.trim()}!`
       );
       setSelectedItems([]);
+      loadMyOrders(customerName);
     } catch {
       setOrderError("Could not connect to the server on port 3000.");
     } finally {
@@ -126,10 +161,41 @@ export default function ConsumerMenuPage() {
     }
   }
 
+  const visibleCategories =
+    selectedCategory === "all"
+      ? CATEGORIES
+      : CATEGORIES.filter((cat) => cat.key === selectedCategory);
+
   return (
-    <div className="row g-4">
+<div className="row g-4">
       <div className="col-lg-8">
-        <h1 className="h3 mb-4">Menu</h1>
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <h1 className="h3 mb-0">Menu</h1>
+          {/* Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V */}
+          <div className="btn-group btn-group-sm" role="group" aria-label="Filter menu">
+            <button
+              type="button"
+              className={`btn ${
+                selectedCategory === "all" ? "btn-dark" : "btn-outline-dark"
+              }`}
+              onClick={() => setSelectedCategory("all")}
+            >
+              All
+            </button>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.key}
+                type="button"
+                className={`btn ${
+                  selectedCategory === cat.key ? "btn-dark" : "btn-outline-dark"
+                }`}
+                onClick={() => setSelectedCategory(cat.key)}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {loading && <p className="text-muted">Loading menu...</p>}
 
@@ -141,7 +207,7 @@ export default function ConsumerMenuPage() {
 
         {!loading &&
           !fetchError &&
-          CATEGORIES.map(({ key, label }) => (
+          visibleCategories.map(({ key, label }) => (
             <section key={key} className="mb-4">
               <h2 className="h5 border-bottom pb-2 mb-3">{label}</h2>
               {menu[key]?.length === 0 ? (
@@ -150,6 +216,7 @@ export default function ConsumerMenuPage() {
                 <div className="row row-cols-1 row-cols-md-2 g-3">
                   {menu[key].map((item) => (
                     <div key={item.id} className="col">
+                      {/* Utilizar componentes e props: 3v */}
                       <MenuItemCard item={item} onAdd={handleAddItem} />
                     </div>
                   ))}
@@ -160,7 +227,7 @@ export default function ConsumerMenuPage() {
       </div>
 
       <div className="col-lg-4">
-        <div className="card shadow-sm sticky-top" style={{ top: "1rem" }}>
+        <div className="card shadow-sm mb-4">
           <div className="card-body">
             <h2 className="h5 mb-3">Your Order</h2>
 
@@ -228,6 +295,50 @@ export default function ConsumerMenuPage() {
                 {submittingOrder ? "Sending order..." : "Place Order"}
               </button>
             </form>
+          </div>
+        </div>
+
+        {/* Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V */}
+        <div className="card shadow-sm">
+          <div className="card-body">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="h6 mb-0">My Order Status</h2>
+              <button
+                type="button"
+                className="btn btn-outline-secondary btn-sm py-0"
+                onClick={() => loadMyOrders(customerName)}
+                disabled={loadingOrders}
+              >
+                Refresh
+              </button>
+            </div>
+
+            {myOrders.length === 0 ? (
+              <p className="text-muted small mb-0">
+                No previous orders found for {customerName || "you"}.
+              </p>
+            ) : (
+              <ul className="list-group list-group-flush">
+                {myOrders.map((order) => (
+                  <li
+                    key={order.id}
+                    className="list-group-item px-0 d-flex justify-content-between align-items-center"
+                  >
+                    <div className="small">
+                      <strong>Order #{order.id}</strong> ({order.items?.length || 0}{" "}
+                      items)
+                    </div>
+                    <span
+                      className={`badge ${
+                        STATUS_BADGES[order.status] || "bg-secondary"
+                      }`}
+                    >
+                      {order.status}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>
