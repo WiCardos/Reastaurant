@@ -1,7 +1,234 @@
+import { useEffect, useState } from "react";
+import { useAuth } from "../../context/AuthContext";
+import MenuItemCard from "../../components/menu/MenuItemCard";
+
+const API_URL = "http://localhost:3000";
+
+const CATEGORIES = [
+  { key: "entradas", label: "Entradas" },
+  { key: "pratoPrincipal", label: "Prato Principal" },
+  { key: "sobremesas", label: "Sobremesas" },
+];
+
 export default function ConsumerMenuPage() {
+  const { user } = useAuth();
+
+  const [menu, setMenu] = useState({
+    entradas: [],
+    pratoPrincipal: [],
+    sobremesas: [],
+  });
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState("");
+
+  const [customerName, setCustomerName] = useState(user?.name || "");
+  const [selectedItems, setSelectedItems] = useState([]);
+  const [orderError, setOrderError] = useState("");
+  const [orderSuccess, setOrderSuccess] = useState("");
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadMenu() {
+      setLoading(true);
+      setFetchError("");
+      try {
+        const response = await fetch(`${API_URL}/menu`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to load menu.");
+        }
+
+        if (active && data.menu) {
+          setMenu({
+            entradas: data.menu.entradas || [],
+            pratoPrincipal: data.menu.pratoPrincipal || [],
+            sobremesas: data.menu.sobremesas || [],
+          });
+        }
+      } catch (err) {
+        if (active) {
+          setFetchError(err.message || "Could not connect to backend on port 3000.");
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadMenu();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function handleAddItem(item) {
+    setOrderError("");
+    setOrderSuccess("");
+    setSelectedItems((prev) => [...prev, item]);
+  }
+
+  function handleRemoveItem(indexToRemove) {
+    setSelectedItems((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  }
+
+  const totalPrice = selectedItems.reduce(
+    (sum, item) => sum + (Number(item.price) || 0),
+    0
+  );
+
+  async function handleOrderSubmit(e) {
+    e.preventDefault();
+    setOrderError("");
+    setOrderSuccess("");
+
+    if (!customerName.trim()) {
+      setOrderError("Please enter your name for the order.");
+      return;
+    }
+
+    if (selectedItems.length === 0) {
+      setOrderError("Please add at least one item from the menu.");
+      return;
+    }
+
+    setSubmittingOrder(true);
+    try {
+      const response = await fetch(`${API_URL}/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: customerName.trim(),
+          items: selectedItems,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setOrderError(data.message || "Could not submit order.");
+        return;
+      }
+
+      setOrderSuccess(
+        `Order #${data.order?.id ?? ""} submitted for ${customerName.trim()}!`
+      );
+      setSelectedItems([]);
+    } catch {
+      setOrderError("Could not connect to the server on port 3000.");
+    } finally {
+      setSubmittingOrder(false);
+    }
+  }
+
   return (
-  <div>
-    <h1>ConsumerMenuPage</h1>
-  </div>
-  )
+    <div className="row g-4">
+      <div className="col-lg-8">
+        <h1 className="h3 mb-4">Menu</h1>
+
+        {loading && <p className="text-muted">Loading menu...</p>}
+
+        {fetchError && (
+          <div className="alert alert-danger" role="alert">
+            {fetchError}
+          </div>
+        )}
+
+        {!loading &&
+          !fetchError &&
+          CATEGORIES.map(({ key, label }) => (
+            <section key={key} className="mb-4">
+              <h2 className="h5 border-bottom pb-2 mb-3">{label}</h2>
+              {menu[key]?.length === 0 ? (
+                <p className="text-muted small">No items in {label}.</p>
+              ) : (
+                <div className="row row-cols-1 row-cols-md-2 g-3">
+                  {menu[key].map((item) => (
+                    <div key={item.id} className="col">
+                      <MenuItemCard item={item} onAdd={handleAddItem} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+      </div>
+
+      <div className="col-lg-4">
+        <div className="card shadow-sm sticky-top" style={{ top: "1rem" }}>
+          <div className="card-body">
+            <h2 className="h5 mb-3">Your Order</h2>
+
+            {orderError && (
+              <div className="alert alert-danger py-2 small" role="alert">
+                {orderError}
+              </div>
+            )}
+
+            {orderSuccess && (
+              <div className="alert alert-success py-2 small" role="alert">
+                {orderSuccess}
+              </div>
+            )}
+
+            <form onSubmit={handleOrderSubmit}>
+              <div className="mb-3">
+                <label htmlFor="order-customer-name" className="form-label">
+                  Customer Name
+                </label>
+                <input
+                  id="order-customer-name"
+                  type="text"
+                  className="form-control"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  required
+                />
+              </div>
+
+              {selectedItems.length === 0 ? (
+                <p className="text-muted small">No dishes selected yet.</p>
+              ) : (
+                <ul className="list-group mb-3">
+                  {selectedItems.map((item, idx) => (
+                    <li
+                      key={`${item.id}-${idx}`}
+                      className="list-group-item d-flex justify-content-between align-items-center py-2"
+                    >
+                      <span className="small">
+                        {item.name} ({Number(item.price).toFixed(2)} €)
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn-outline-danger btn-sm py-0 px-2"
+                        onClick={() => handleRemoveItem(idx)}
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="d-flex justify-content-between fw-bold mb-3">
+                <span>Total</span>
+                <span>{totalPrice.toFixed(2)} €</span>
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-success w-100"
+                disabled={submittingOrder}
+              >
+                {submittingOrder ? "Sending order..." : "Place Order"}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

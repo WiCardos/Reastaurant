@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": 1,
+    "customerName": "ak",
+    "items": [
+      {
+        "id": 1,
+        "category": "entradas",
+        "name": "Pão de alho",
+        "price": 3.5
+      },
+      {
+        "id": 2,
+        "category": "pratoPrincipal",
+        "name": "Bife à casa",
+        "price": 12.5
+      },
+      {
+        "id": 3,
+        "category": "sobremesas",
+        "name": "Mousse de chocolate",
+        "price": 4
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-14T15:10:31.779Z"
+  }
+]

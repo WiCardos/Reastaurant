@@ -21,8 +21,12 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "login", element: <LoginPage /> },
       { path: "signup", element: <SignupPage /> },
+      // { path: "menu", element: <ConsumerMenuPage /> },
       {
         element: <ProtectedRoute allowedRoles={["consumidor"]} />,
+        // A rota para acesso deve estar protegida ao role consumidor.
+        // Só o consumidor é que vê esta rota, o manager não pode fazer encomendas.
+        // Nem outros perfis.
         children: [{ path: "menu", element: <ConsumerMenuPage /> }],
       },
       {
