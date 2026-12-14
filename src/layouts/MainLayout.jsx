@@ -11,7 +11,7 @@ export default function MainLayout() {
   }
 
   return (
-    <div>
+    <div className="d-flex flex-column min-vh-100">
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container">
           <Link className="navbar-brand" to="/">
@@ -69,9 +69,15 @@ export default function MainLayout() {
         </div>
       </nav>
 
-      <main className="container py-4">
+      <main className="container py-4 flex-grow-1">
         <Outlet />
       </main>
+
+      <footer className="bg-dark text-light py-3 mt-auto">
+        <div className="container text-center small">
+          &copy; 2026 Reastaurant - By Wilson Pontes Cardoso
+        </div>
+      </footer>
     </div>
   );
 }
