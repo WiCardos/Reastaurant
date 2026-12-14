@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function MainLayout() {
+  // Utilização de Hooks: 2v
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 

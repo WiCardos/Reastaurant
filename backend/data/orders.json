@@ -1,33 +1,21 @@
 [
   {
     "id": 1,
-    "customerName": "ak",
+    "customerName": "Consumidor",
     "items": [
       {
         "id": 1,
         "category": "entradas",
         "name": "Pão de alho",
         "price": 3.5
-      },
-      {
-        "id": 2,
-        "category": "pratoPrincipal",
-        "name": "Bife à casa",
-        "price": 12.5
-      },
-      {
-        "id": 3,
-        "category": "sobremesas",
-        "name": "Mousse de chocolate",
-        "price": 4
       }
     ],
     "status": "pendente",
-    "createdAt": "2026-12-14T15:10:31.779Z"
+    "createdAt": "2026-12-14T21:14:56.013Z"
   },
   {
     "id": 2,
-    "customerName": "a",
+    "customerName": "Consumidor",
     "items": [
       {
         "id": 2,
@@ -40,6 +28,20 @@
         "category": "pratoPrincipal",
         "name": "Bacalhau à Brás",
         "price": 11
+      }
+    ],
+    "status": "em confecção",
+    "createdAt": "2026-12-14T21:14:59.977Z"
+  },
+  {
+    "id": 3,
+    "customerName": "Consumidor",
+    "items": [
+      {
+        "id": 1,
+        "category": "entradas",
+        "name": "Pão de alho",
+        "price": 3.5
       },
       {
         "id": 2,
@@ -52,29 +54,29 @@
         "category": "sobremesas",
         "name": "Mousse de chocolate",
         "price": 4
-      },
-      {
-        "id": 3,
-        "category": "sobremesas",
-        "name": "Mousse de chocolate",
-        "price": 4
       }
     ],
-    "status": "pendente",
-    "createdAt": "2026-12-14T16:12:56.854Z"
+    "status": "entregue",
+    "createdAt": "2026-12-14T22:07:59.540Z"
   },
   {
-    "id": 3,
-    "customerName": "a",
+    "id": 4,
+    "customerName": "Consumidor",
     "items": [
       {
-        "id": 1,
-        "category": "entradas",
-        "name": "Pão de alho",
-        "price": 3.5
+        "id": 5,
+        "category": "sobremesas",
+        "name": "Sonhos",
+        "price": 0.5
+      },
+      {
+        "id": 5,
+        "category": "sobremesas",
+        "name": "Sonhos",
+        "price": 0.5
       }
     ],
     "status": "pendente",
-    "createdAt": "2026-12-14T16:13:20.454Z"
+    "createdAt": "2026-12-14T23:56:09.731Z"
   }
 ]

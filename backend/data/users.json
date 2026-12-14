@@ -1,16 +1,16 @@
 [
   {
     "id": 1,
-    "name": "Sara",
-    "email": "sara@gmail.com",
-    "password": "sara@gmail.com",
-    "role": "gestor"
+    "name": "Consumidor",
+    "email": "c@email.com",
+    "password": "c@email.com",
+    "role": "consumidor"
   },
   {
     "id": 2,
-    "name": "a",
-    "email": "a@email.com",
-    "password": "a@email.com",
-    "role": "consumidor"
+    "name": "Gestor",
+    "email": "g@email.com",
+    "password": "g@email.com",
+    "role": "gestor"
   }
 ]

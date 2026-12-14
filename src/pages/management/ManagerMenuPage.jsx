@@ -9,6 +9,7 @@ const CATEGORY_OPTIONS = [
 ];
 
 export default function ManagerMenuPage() {
+  // Utilização de Hooks: 2v
   const [category, setCategory] = useState("entradas");
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");

@@ -27,6 +27,12 @@
       "category": "sobremesas",
       "name": "Mousse de chocolate",
       "price": 4
+    },
+    {
+      "id": 5,
+      "category": "sobremesas",
+      "name": "Sonhos",
+      "price": 0.5
     }
   ]
 }

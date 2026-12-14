@@ -43,7 +43,7 @@ export default function LoginPage() {
       }
 
       login(data);
-      navigate(data.role === "gestor" ? "/manage-menu" : "/menu", {
+      navigate("/", {
         replace: true,
       });
     } catch {

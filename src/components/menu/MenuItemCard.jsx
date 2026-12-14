@@ -1,3 +1,4 @@
+// Utilizar componentes e props: 3v
 export default function MenuItemCard({ item, onAdd }) {
   return (
     <div className="card h-100 shadow-sm">

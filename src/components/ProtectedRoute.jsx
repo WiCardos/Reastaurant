@@ -2,6 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 // Utilizar protecção de rotas: 1V
+// Utilizar componentes e props: 3v
 export default function ProtectedRoute({ allowedRoles }) {
   const { user, isAuthenticated } = useAuth();
 

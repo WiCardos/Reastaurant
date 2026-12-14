@@ -6,6 +6,7 @@ const STATUS_BADGES = {
 
 const STATUS_OPTIONS = ["pendente", "em confecção", "entregue"];
 
+// Utilizar componentes e props: 3v
 export default function OrderCard({ order, onStatusChange, updatingId }) {
   const isUpdating = updatingId === order.id;
 
