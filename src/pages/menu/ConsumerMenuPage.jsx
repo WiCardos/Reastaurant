@@ -34,6 +34,7 @@ export default function ConsumerMenuPage() {
       setLoading(true);
       setFetchError("");
       try {
+        // Uso do GET 1.5v
         const response = await fetch(`${API_URL}/menu`);
         const data = await response.json();
 
@@ -98,6 +99,7 @@ export default function ConsumerMenuPage() {
     setSubmittingOrder(true);
     try {
       const response = await fetch(`${API_URL}/orders`, {
+        // Uso do POST 1.5v
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -10,18 +10,21 @@ import ConsumerMenuPage from "./pages/menu/ConsumerMenuPage";
 import ManagerMenuPage from "./pages/management/ManagerMenuPage";
 import KitchenOrdersPage from "./pages/management/KitchenOrdersPage";
 
+// Usar correctamente o sistema de rotas: 1.5v
 const router = createBrowserRouter([
   {
     path: "/",
+    // Criar um layout master e aplica-lo às páginas: 1V
     element: <MainLayout />,
     errorElement: <NotFoundPage />,
     children: [
       //Equivalent to "/", just the React Router way for a parent's default child route
       //  and avoids repeating "/"
       { index: true, element: <HomePage /> },
+      // Criar um sistema de Autenticação: 1.5V
       { path: "login", element: <LoginPage /> },
       { path: "signup", element: <SignupPage /> },
-      // { path: "menu", element: <ConsumerMenuPage /> },
+      // Utilizar protecção de rotas: 1V
       {
         element: <ProtectedRoute allowedRoles={["consumidor"]} />,
         // A rota para acesso deve estar protegida ao role consumidor.

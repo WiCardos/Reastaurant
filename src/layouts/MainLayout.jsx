@@ -22,13 +22,13 @@ export default function MainLayout() {
             <NavLink className="nav-link" to="/">
               Home
             </NavLink>
-
+            {/* Utilizar bloqueio por login de utilizador em certos elementos:1v */}
             {isAuthenticated && user?.role === "consumidor" && (
               <NavLink className="nav-link" to="/menu">
                 Menu & Orders
               </NavLink>
             )}
-
+            {/* Utilizar bloqueio por login de utilizador em certos elementos:1v */}
             {isAuthenticated && user?.role === "gestor" && (
               <>
                 <NavLink className="nav-link" to="/manage-menu">
@@ -53,6 +53,7 @@ export default function MainLayout() {
               </>
             ) : (
               <>
+                {/* Utilizar bloqueio por login de utilizador em certos elementos:1v */}
                 <span className="text-light small">
                   {user.name} ({user.role})
                 </span>

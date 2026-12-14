@@ -13,6 +13,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  // Tratamento de formulários e respectivas validações: 1.5v
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -25,6 +26,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const response = await fetch(`${API_URL}/login`, {
+        // Uso do POST 1.5v
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -14,6 +14,7 @@ export default function SignupPage() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState("");
 
+  // Tratamento de formulários e respectivas validações: 1.5v
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -26,6 +27,7 @@ export default function SignupPage() {
     setSubmitting(true);
     try {
       const response = await fetch(`${API_URL}/signup`, {
+        // Uso do POST 1.5v
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
