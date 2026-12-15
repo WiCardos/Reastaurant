@@ -39,24 +39,23 @@ export default function ConsumerMenuPage() {
   const [loadingOrders, setLoadingOrders] = useState(false);
 
   // Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V
-  async function loadMyOrders(nameToMatch) {
-    if (!nameToMatch?.trim()) return;
-    setLoadingOrders(true);
+  async function loadMyOrders(idToMatch, { silent = false } = {}) {
+    if (!idToMatch) return;
+    if (!silent) setLoadingOrders(true);
     try {
       // Uso do GET 1.5v
       const response = await fetch(`${API_URL}/orders`);
       const data = await response.json();
       if (response.ok && Array.isArray(data.orders)) {
         const filtered = data.orders.filter(
-          (o) =>
-            o.customerName?.toLowerCase() === nameToMatch.trim().toLowerCase()
+          (o) => Number(o.customerId) === Number(idToMatch)
         );
         setMyOrders(filtered.reverse());
       }
     } catch {
       // Ignore silent refresh failure
     } finally {
-      setLoadingOrders(false);
+      if (!silent) setLoadingOrders(false);
     }
   }
 
@@ -94,11 +93,22 @@ export default function ConsumerMenuPage() {
     }
 
     loadMenu();
-    loadMyOrders(user?.name);
+    loadMyOrders(user?.id);
     return () => {
       active = false;
     };
-  }, [user?.name]);
+  }, [user?.id]);
+
+  // Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V
+  useEffect(() => {
+    if (!user?.id) return;
+
+    const timerId = setInterval(() => {
+      loadMyOrders(user.id, { silent: true });
+    }, 5000);
+
+    return () => clearInterval(timerId);
+  }, [user?.id]);
 
   function handleAddItem(item) {
     setOrderError("");
@@ -137,6 +147,7 @@ export default function ConsumerMenuPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          customerId: user?.id,
           customerName: customerName.trim(),
           items: selectedItems,
         }),
@@ -153,7 +164,7 @@ export default function ConsumerMenuPage() {
         `Order #${data.order?.id ?? ""} submitted for ${customerName.trim()}!`
       );
       setSelectedItems([]);
-      loadMyOrders(customerName);
+      loadMyOrders(user?.id);
     } catch {
       setOrderError("Could not connect to the server on port 3000.");
     } finally {
@@ -167,7 +178,7 @@ export default function ConsumerMenuPage() {
       : CATEGORIES.filter((cat) => cat.key === selectedCategory);
 
   return (
-<div className="row g-4">
+    <div className="row g-4">
       <div className="col-lg-8">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
           <h1 className="h3 mb-0">Menu</h1>
@@ -175,9 +186,8 @@ export default function ConsumerMenuPage() {
           <div className="btn-group btn-group-sm" role="group" aria-label="Filter menu">
             <button
               type="button"
-              className={`btn ${
-                selectedCategory === "all" ? "btn-dark" : "btn-outline-dark"
-              }`}
+              className={`btn ${selectedCategory === "all" ? "btn-dark" : "btn-outline-dark"
+                }`}
               onClick={() => setSelectedCategory("all")}
             >
               All
@@ -186,9 +196,8 @@ export default function ConsumerMenuPage() {
               <button
                 key={cat.key}
                 type="button"
-                className={`btn ${
-                  selectedCategory === cat.key ? "btn-dark" : "btn-outline-dark"
-                }`}
+                className={`btn ${selectedCategory === cat.key ? "btn-dark" : "btn-outline-dark"
+                  }`}
                 onClick={() => setSelectedCategory(cat.key)}
               >
                 {cat.label}
@@ -306,7 +315,7 @@ export default function ConsumerMenuPage() {
               <button
                 type="button"
                 className="btn btn-outline-secondary btn-sm py-0"
-                onClick={() => loadMyOrders(customerName)}
+                onClick={() => loadMyOrders(user?.id)}
                 disabled={loadingOrders}
               >
                 Refresh
@@ -329,9 +338,8 @@ export default function ConsumerMenuPage() {
                       items)
                     </div>
                     <span
-                      className={`badge ${
-                        STATUS_BADGES[order.status] || "bg-secondary"
-                      }`}
+                      className={`badge ${STATUS_BADGES[order.status] || "bg-secondary"
+                        }`}
                     >
                       {order.status}
                     </span>

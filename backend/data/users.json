@@ -1,14 +1,14 @@
 [
   {
     "id": 1,
-    "name": "Consumidor",
+    "name": "Carlos",
     "email": "c@email.com",
     "password": "c@email.com",
     "role": "consumidor"
   },
   {
     "id": 2,
-    "name": "Gestor",
+    "name": "George",
     "email": "g@email.com",
     "password": "g@email.com",
     "role": "gestor"

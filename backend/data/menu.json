@@ -3,35 +3,65 @@
     {
       "id": 1,
       "category": "entradas",
-      "name": "Pão de alho",
+      "name": "useEffect Croquettes (Side Effects Included)",
+      "price": 4.5
+    },
+    {
+      "id": 2,
+      "category": "entradas",
+      "name": "Prop-corn & Butter",
       "price": 3.5
+    },
+    {
+      "id": 3,
+      "category": "entradas",
+      "name": "Fragmented Bruschetta (No Extra Wrapper)",
+      "price": 5
     }
   ],
   "pratoPrincipal": [
     {
-      "id": 2,
-      "category": "pratoPrincipal",
-      "name": "Bife à casa",
-      "price": 12.5
-    },
-    {
       "id": 4,
       "category": "pratoPrincipal",
-      "name": "Bacalhau à Brás",
-      "price": 11
+      "name": "Stateful Steak (Re-renders on Every Bite)",
+      "price": 14.5
+    },
+    {
+      "id": 5,
+      "category": "pratoPrincipal",
+      "name": "Virtual DOM Burger (Ultra-Fast, Zero Calories)",
+      "price": 12
+    },
+    {
+      "id": 6,
+      "category": "pratoPrincipal",
+      "name": "Context Pasta (Passed Deep Down the Tree)",
+      "price": 11.5
     }
   ],
   "sobremesas": [
     {
-      "id": 3,
+      "id": 7,
       "category": "sobremesas",
-      "name": "Mousse de chocolate",
-      "price": 4
+      "name": "StrictMode Sundae (Double-Checked Twice)",
+      "price": 5.5
     },
     {
-      "id": 5,
+      "id": 8,
       "category": "sobremesas",
-      "name": "Sonhos",
+      "name": "Memorized Tiramisu (Cached for Performance)",
+      "price": 6
+    },
+    {
+      "id": 9,
+      "category": "sobremesas",
+      "name": "404 Soufflé (Page Not Found, Still Delicious)",
+      "price": 5
+    },
+    {
+      "id": 10,
+      "category": "sobremesas",
+      "name": "Sonhos de Abóbora",
       "price": 0.5
     }
   ]

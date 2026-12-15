@@ -18,9 +18,11 @@ export default function KitchenOrdersPage() {
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
 
-  async function loadOrders() {
-    setLoading(true);
-    setError("");
+  async function loadOrders({ silent = false } = {}) {
+    if (!silent) {
+      setLoading(true);
+      setError("");
+    }
     try {
       // Uso do GET 1.5v
       const response = await fetch(`${API_URL}/orders`);
@@ -31,15 +33,29 @@ export default function KitchenOrdersPage() {
       }
 
       setOrders(data.orders || []);
+      setError("");
     } catch (err) {
-      setError(err.message || "Could not connect to backend on port 3000.");
+      if (!silent) {
+        setError(err.message || "Could not connect to backend on port 3000.");
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }
 
   useEffect(() => {
     loadOrders();
+  }, []);
+
+  // Acrescentar uma funcionalidade / outro extra não falada em Aula: 2V
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      loadOrders({ silent: true });
+    }, 5000);
+
+    return () => clearInterval(timerId);
   }, []);
 
   async function handleStatusChange(orderId, newStatus) {
@@ -88,8 +104,7 @@ export default function KitchenOrdersPage() {
         <button
           type="button"
           className="btn btn-outline-secondary btn-sm"
-          onClick={loadOrders}
-          disabled={loading}
+          onClick={() => loadOrders()}
         >
           Refresh
         </button>
@@ -101,8 +116,9 @@ export default function KitchenOrdersPage() {
           <button
             key={tab.key}
             type="button"
-            className={`btn ${statusFilter === tab.key ? "btn-dark" : "btn-outline-dark"
-              }`}
+            className={`btn ${
+              statusFilter === tab.key ? "btn-dark" : "btn-outline-dark"
+            }`}
             onClick={() => setStatusFilter(tab.key)}
           >
             {tab.label}{" "}
@@ -119,7 +135,7 @@ export default function KitchenOrdersPage() {
 
       {loading ? (
         <p className="text-muted">Loading orders...</p>
-      ) : filteredOrders.length === 0 ? (
+      ) : !error && filteredOrders.length === 0 ? (
         <div className="alert alert-info">No orders in this category.</div>
       ) : (
         <div className="row row-cols-1 row-cols-md-2 g-3">

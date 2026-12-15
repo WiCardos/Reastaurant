@@ -181,16 +181,17 @@ app.get("/orders", async (req, res) => {
 });
 
 app.post("/orders", async (req, res) => {
-  const { customerName, items } = req.body;
+  const { customerId, customerName, items } = req.body;
 
-  if (!customerName?.trim() || !Array.isArray(items) || items.length === 0) {
-    return res.status(400).json({ message: "Order requires customerName and items." });
+  if (!customerId || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ message: "Order requires customerId and items." });
   }
 
   const orders = await readJson(ORDERS_PATH, []);
   const newOrder = {
     id: nextId(orders),
-    customerName: customerName.trim(),
+    customerId: Number(customerId),
+    customerName: customerName?.trim() || `Client #${customerId}`,
     items,
     status: "pendente",
     createdAt: new Date().toISOString(),

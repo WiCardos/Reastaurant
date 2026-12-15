@@ -1,82 +1,194 @@
 [
   {
     "id": 1,
-    "customerName": "Consumidor",
+    "customerId": 1,
+    "customerName": "Carlos",
     "items": [
       {
         "id": 1,
         "category": "entradas",
-        "name": "Pão de alho",
-        "price": 3.5
-      }
-    ],
-    "status": "pendente",
-    "createdAt": "2026-12-14T21:14:56.013Z"
-  },
-  {
-    "id": 2,
-    "customerName": "Consumidor",
-    "items": [
-      {
-        "id": 2,
-        "category": "pratoPrincipal",
-        "name": "Bife à casa",
-        "price": 12.5
+        "name": "useEffect Croquettes (Side Effects Included)",
+        "price": 4.5
       },
       {
         "id": 4,
         "category": "pratoPrincipal",
-        "name": "Bacalhau à Brás",
-        "price": 11
+        "name": "Stateful Steak (Re-renders on Every Bite)",
+        "price": 14.5
+      },
+      {
+        "id": 7,
+        "category": "sobremesas",
+        "name": "StrictMode Sundae (Double-Checked Twice)",
+        "price": 5.5
       }
     ],
-    "status": "em confecção",
-    "createdAt": "2026-12-14T21:14:59.977Z"
+    "status": "entregue",
+    "createdAt": "2026-12-15T16:21:22.579Z"
+  },
+  {
+    "id": 2,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 2,
+        "category": "entradas",
+        "name": "Prop-corn & Butter",
+        "price": 3.5
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T16:21:30.445Z"
   },
   {
     "id": 3,
-    "customerName": "Consumidor",
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 5,
+        "category": "pratoPrincipal",
+        "name": "Virtual DOM Burger (Ultra-Fast, Zero Calories)",
+        "price": 12
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T16:21:33.781Z"
+  },
+  {
+    "id": 4,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 3,
+        "category": "entradas",
+        "name": "Fragmented Bruschetta (No Extra Wrapper)",
+        "price": 5
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T16:42:28.059Z"
+  },
+  {
+    "id": 5,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 6,
+        "category": "pratoPrincipal",
+        "name": "Context Pasta (Passed Deep Down the Tree)",
+        "price": 11.5
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T17:50:07.426Z"
+  },
+  {
+    "id": 6,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 5,
+        "category": "pratoPrincipal",
+        "name": "Virtual DOM Burger (Ultra-Fast, Zero Calories)",
+        "price": 12
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T17:50:22.099Z"
+  },
+  {
+    "id": 7,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 8,
+        "category": "sobremesas",
+        "name": "Memorized Tiramisu (Cached for Performance)",
+        "price": 6
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T17:59:08.091Z"
+  },
+  {
+    "id": 8,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 5,
+        "category": "pratoPrincipal",
+        "name": "Virtual DOM Burger (Ultra-Fast, Zero Calories)",
+        "price": 12
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T18:04:39.194Z"
+  },
+  {
+    "id": 9,
+    "customerId": 1,
+    "customerName": "Carlos",
     "items": [
       {
         "id": 1,
         "category": "entradas",
-        "name": "Pão de alho",
-        "price": 3.5
-      },
-      {
-        "id": 2,
-        "category": "pratoPrincipal",
-        "name": "Bife à casa",
-        "price": 12.5
-      },
-      {
-        "id": 3,
-        "category": "sobremesas",
-        "name": "Mousse de chocolate",
-        "price": 4
+        "name": "useEffect Croquettes (Side Effects Included)",
+        "price": 4.5
       }
     ],
-    "status": "entregue",
-    "createdAt": "2026-12-14T22:07:59.540Z"
+    "status": "em confecção",
+    "createdAt": "2026-12-15T18:04:45.306Z"
   },
   {
-    "id": 4,
-    "customerName": "Consumidor",
+    "id": 10,
+    "customerId": 1,
+    "customerName": "Carlos",
     "items": [
       {
-        "id": 5,
-        "category": "sobremesas",
-        "name": "Sonhos",
-        "price": 0.5
-      },
-      {
-        "id": 5,
-        "category": "sobremesas",
-        "name": "Sonhos",
-        "price": 0.5
+        "id": 2,
+        "category": "entradas",
+        "name": "Prop-corn & Butter",
+        "price": 3.5
       }
     ],
     "status": "pendente",
-    "createdAt": "2026-12-14T23:56:09.731Z"
+    "createdAt": "2026-12-15T18:04:46.442Z"
+  },
+  {
+    "id": 11,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 1,
+        "category": "entradas",
+        "name": "useEffect Croquettes (Side Effects Included)",
+        "price": 4.5
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T18:04:56.856Z"
+  },
+  {
+    "id": 12,
+    "customerId": 1,
+    "customerName": "Carlos",
+    "items": [
+      {
+        "id": 2,
+        "category": "entradas",
+        "name": "Prop-corn & Butter",
+        "price": 3.5
+      }
+    ],
+    "status": "pendente",
+    "createdAt": "2026-12-15T18:04:58.105Z"
   }
 ]
